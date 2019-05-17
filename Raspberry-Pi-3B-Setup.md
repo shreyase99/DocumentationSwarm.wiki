@@ -10,7 +10,7 @@
 4. Go to the "boot" partition (1st partition, the other is "rootfs") and create an empty file "ssh" without any extension. This will necessary to start allowing ssh connections as soon as RasPi boots.  
         `cd /boot`  
         `touch ssh`
-5. Create a file _"wpa_supplicant.conf"_, which will contain Wireless Network login info. Connecting RasPi to a wireless network on boot is must to SSH into it wirelessly. The file will contain the following lines. It is VERY IMPORTANT to stick to this format including case, spaces and indentations as it is a part of the syntax of conf file.  
+5. Create a file _"wpa_supplicant.conf"_, which will contain Wireless Network login info. Connecting RasPi to a wireless network on boot is must to SSH into it wirelessly. The file will contain the following lines. It is **very important** to stick to this format including case, spaces and indentations as it is a part of the syntax of conf file.  
 ```
 country=IN
 update_config=1
@@ -37,8 +37,8 @@ _**Refer end of document for SSH through GPIO Pins.**_
 
 ## Set Proxy and Modify Rights  
 
-11. Run the Following lines to change Proxy system-wide. DONT MISS EVEN A SINGLE QUOTE.  
-```
+11. Run the Following lines to change Proxy system-wide. **Don't miss even a single quote**  
+```bash
 sudo sh -c 'echo export http_proxy="http://172.16.2.30:8080" >> /etc/environment'  
 sudo sh -c 'echo export https_proxy="http://172.16.2.30:8080" >> /etc/environment'  
 sudo sh -c 'echo export no_proxy="127.0.0.1, localhost, 10.0.0.0/8, 192.168.0.0/16, 172.16.0.0/12" >> /etc/environment'  
@@ -67,7 +67,7 @@ sudo sh -c 'echo export no_proxy="127.0.0.1, localhost, 10.0.0.0/8, 192.168.0.0/
 ## SSH Keys(Optional)  
 
 16. As the control moves to local terminal, we crate keys for passwordless login.  
-	GIVE NEW NAME/LOCATION TO THE NEW KEY TO PREVENT OVERWRITING OF EXISTING KEYS.  
+	_Give new name/location to the new keys to prevent overwriting of existing keys._  
 	Run the following lines on the LOCAL system.  
 ```
 ssh-keygen
@@ -86,8 +86,8 @@ ssh-copy-id pi@<IP-ADDRESS> -p <PortNumber>
 
 ## Update Time  
 
-20. "raspi-config" offers a lot of options to configure. One of them is Time-Zone, under localization options.
-	`sudo raspi-config`  
+20. "raspi-config" offers a lot of options to configure. One of them is Time-Zone, under localization options.  
+        `sudo raspi-config`  
 21. Install ntpdate  
 	`sudo apt-get install ntpdate`  
 22. Update time from local proxy server (IITKGP)  
@@ -127,8 +127,8 @@ pip3 install twython
 #### Change SSH Port (Not recommended)  
 
 1. Run nano and change the SSH Port to any value of choice above 1024 but less than 65535  
-Change the line "#Port 22" to "#Port <NewPort>", and save while exiting.  	
-	`nano /etc/ssh/sshd_config`  
+Change the line "#Port 22" to "#Port <NewPort>", and save while exiting.  
+        `nano /etc/ssh/sshd_config`  
 From now on, to SSH into the device, use this command: (Default port is 22)  
 	`ssh pi@<IPAddress> -p <PortNumber>`
 
